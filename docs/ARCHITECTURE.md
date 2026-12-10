@@ -95,7 +95,7 @@ See [DASHBOARD.md](../DASHBOARD.md).
 ## License / Pro tier
 
 - Free tier: 15 applications (`popup/src/lib/license.js`).
-- Pro: key validated against Cloudflare Worker (`license-worker/`).
+- Pro: key validated against Cloudflare Worker (`license-worker/`). Git builds read the repo-root `wrangler.toml` (see [DEPLOY.md](DEPLOY.md)).
 - Endpoint configured in `popup/src/lib/config.js` (`LICENSE_ENDPOINT`).
 
 ## Build output

@@ -10,21 +10,16 @@ npx wrangler login
 
 If Cloudflare runs `npm ci` on push, **`package-lock.json` must be committed** whenever `package.json` changes (e.g. after adding `wrangler`). Locally run `npm install`, then commit and push the updated lockfile.
 
-**License worker only** (recommended for `license.blitzai.online`):
+The connected `blitz-license` Worker builds from the repository root. Its commands do not pass `--config` or `--env`, so they read the root `wrangler.toml` (`main` is `license-worker/src/index.js`, plus the production route and `LICENSE_KEYS` binding):
 
-| Setting | Value |
-|---------|--------|
-| Root directory | `blitz-extension` (or `blitz-extension/license-worker` for a smaller install) |
-| Build command | `npm ci && npm run deploy:license` |
-| Deploy command | *(leave empty — Wrangler deploys in the build step)* |
+| Branch | Build command | Deploy command |
+|--------|---------------|----------------|
+| Pull requests (not `master`) | `npm run build` | `npx wrangler versions upload` |
+| `master` | `npm run build` | `npx wrangler deploy` |
 
-If root is `blitz-extension/license-worker`, use:
+`versions upload` uploads a Worker version and does not promote it onto `license.blitzai.online`. `npm run deploy:license` still uses `license-worker/wrangler.toml` with `--env production`. Keep the route and KV id in both files in sync.
 
-```bash
-npm ci && npx wrangler deploy --env production
-```
-
-**Admin / web** static sites use the same pattern with `deploy:admin` or `deploy:web` (build + upload assets). Do not point the license project at the whole extension unless you intend to run those commands.
+**Admin / web** static sites use `deploy:admin` or `deploy:web` (build + upload assets) with their own `--config` paths.
 
 ## Cloudflare (Workers + static assets)
 

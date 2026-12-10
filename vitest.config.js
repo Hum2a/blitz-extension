@@ -33,7 +33,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@": resolve(__dirname, "popup/src"),
+      "@": resolve(import.meta.dirname, "popup/src"),
     },
   },
 });

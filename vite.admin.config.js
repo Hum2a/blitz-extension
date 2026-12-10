@@ -4,19 +4,19 @@ import { resolve } from "path";
 
 /** Blitz admin dashboard — deploy separately (e.g. admin.blitz.com). */
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, resolve(__dirname), "");
+  const env = loadEnv(mode, resolve(import.meta.dirname), "");
   return {
     plugins: [react()],
     root: "admin",
     base: "/",
-    envDir: resolve(__dirname),
+    envDir: resolve(import.meta.dirname),
     envPrefix: ["VITE_", "SUPABASE_"],
     server: {
       port: Number(env.ADMIN_DEV_PORT) || 3790,
       strictPort: true,
     },
     build: {
-      outDir: resolve(__dirname, "admin-dist"),
+      outDir: resolve(import.meta.dirname, "admin-dist"),
       emptyOutDir: true,
     },
   };

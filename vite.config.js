@@ -9,16 +9,16 @@ export default defineConfig({
   build: {
     outDir: "dist",
     emptyOutDir: true,
-    rollupOptions: {
+    rolldownOptions: {
       input: {
-        popup: resolve(__dirname, "popup/index.html"),
-        dashboard: resolve(__dirname, "popup/dashboard.html"),
+        popup: resolve(import.meta.dirname, "popup/index.html"),
+        dashboard: resolve(import.meta.dirname, "popup/dashboard.html"),
       },
     },
   },
   resolve: {
     alias: {
-      "@": resolve(__dirname, "popup/src"),
+      "@": resolve(import.meta.dirname, "popup/src"),
     },
   },
 });
