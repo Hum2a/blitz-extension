@@ -10,14 +10,15 @@ npx wrangler login
 
 If Cloudflare runs `npm ci` on push, **`package-lock.json` must be committed** whenever `package.json` changes (e.g. after adding `wrangler`). Locally run `npm install`, then commit and push the updated lockfile.
 
-The connected `blitz-license` Worker builds from the repository root. Its commands do not pass `--config` or `--env`, so they read the root `wrangler.toml` (`main` is `license-worker/src/index.js`, plus the production route and `LICENSE_KEYS` binding):
+The connected `blitz-license` Worker uses Cloudflare root directory `/` (this Git repository). Locally that is the clone root. The header above calls the same folder `blitz-extension/` because that is the directory name after clone. Dashboard commands do not pass `--config` or `--env`, so they read `wrangler.toml` in that root (`main` is `license-worker/src/index.js`, plus the production route and `LICENSE_KEYS` binding). `npm run deploy:license` uses that same file.
 
-| Branch | Build command | Deploy command |
-|--------|---------------|----------------|
-| Pull requests (not `master`) | `npm run build` | `npx wrangler versions upload` |
-| `master` | `npm run build` | `npx wrangler deploy` |
+| Setting | Value |
+|---------|--------|
+| Root directory | `/` |
+| Pull requests (not `master`) | Build `npm run build`, then `npx wrangler versions upload` |
+| `master` | Build `npm run build`, then `npx wrangler deploy` |
 
-`versions upload` uploads a Worker version and does not promote it onto `license.blitzai.online`. `npm run deploy:license` still uses `license-worker/wrangler.toml` with `--env production`. Keep the route and KV id in both files in sync.
+`npm run build` is the extension popup build. It does not produce the license worker. Wrangler bundles `license-worker/src/index.js` in the deploy command. The dashboard still runs the extension build first, so a Vite failure fails this Worker check. `versions upload` uploads a Worker version and does not promote it onto `license.blitzai.online`.
 
 **Admin / web** static sites use `deploy:admin` or `deploy:web` (build + upload assets) with their own `--config` paths.
 

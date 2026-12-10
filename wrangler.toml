@@ -1,8 +1,8 @@
-# Cloudflare Workers Builds runs from the repo root and does not pass
-# --config or --env:
+# Only Wrangler config for blitz-license. Cloudflare Workers Builds runs
+# from the repo root and does not pass --config or --env:
 #   pull requests: npx wrangler versions upload
 #   master:        npx wrangler deploy
-# Keep the route and LICENSE_KEYS binding in sync with license-worker/wrangler.toml.
+# npm run deploy:license uses this file too.
 name = "blitz-license"
 main = "license-worker/src/index.js"
 compatibility_date = "2024-01-01"

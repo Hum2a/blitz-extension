@@ -13,8 +13,8 @@ npm install
 
 1. Log in to Cloudflare: `npx wrangler login`
 2. Create a KV namespace: `npm run kv:create`
-3. Copy the namespace `id` from the output into `wrangler.toml` (replace `REPLACE_WITH_YOUR_KV_NAMESPACE_ID`)
-4. Deploy from repo root: `npm run deploy:license` (or `npm run deploy` in this folder) — `https://license.blitzai.online`. GitHub Workers Builds run from the repo root and read `../wrangler.toml` (see `docs/DEPLOY.md`).
+3. Copy the namespace `id` into the repo-root `wrangler.toml` (`LICENSE_KEYS` binding)
+4. Deploy from repo root: `npm run deploy:license` (or `npm run deploy` in this folder) — `https://license.blitzai.online`. GitHub Workers Builds run from the repository root and read `wrangler.toml` there (see `docs/DEPLOY.md`).
 
 5. Add a license key (PowerShell-safe):
 

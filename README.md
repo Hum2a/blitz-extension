@@ -33,7 +33,7 @@
 
 ## Quick start
 
-**Requirements:** Node.js 20+, Google Chrome
+**Requirements:** Node.js 20.19+ or 22.12+ (Vite 8), Google Chrome
 
 ```bash
 git clone https://github.com/Hum2a/blitz-extension.git
