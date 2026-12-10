@@ -1,0 +1,13 @@
+# Only Wrangler config for blitz-license. Cloudflare Workers Builds runs
+# from the repo root and does not pass --config or --env:
+#   pull requests: npx wrangler versions upload
+#   master:        npx wrangler deploy
+# npm run deploy:license uses this file too.
+name = "blitz-license"
+main = "license-worker/src/index.js"
+compatibility_date = "2024-01-01"
+route = "https://license.blitzai.online/*"
+
+[[kv_namespaces]]
+binding = "LICENSE_KEYS"
+id = "8099d6dbcc2048bb8c6a8529dfc20de7"

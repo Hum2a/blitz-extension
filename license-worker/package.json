@@ -4,13 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "kv:create": "wrangler kv namespace create LICENSE_KEYS",
+    "kv:create": "wrangler kv namespace create LICENSE_KEYS --config ../wrangler.toml",
     "license:add": "node scripts/add-license-key.mjs",
     "test": "node scripts/test-license-api.mjs",
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy --env production"
+    "dev": "wrangler dev --config ../wrangler.toml",
+    "deploy": "wrangler deploy --config ../wrangler.toml"
   },
   "devDependencies": {
-    "wrangler": "^4.14.0"
+    "wrangler": "^4.102.0"
   }
 }

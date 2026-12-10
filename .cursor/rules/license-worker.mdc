@@ -6,7 +6,7 @@ alwaysApply: false
 
 # License worker
 
-Deploy from `blitz-extension/license-worker/`.
+Deploy with `npm run deploy:license`. Config is the repo-root `wrangler.toml` (Workers Builds does not pass `--config`).
 
 ## API
 
@@ -30,6 +30,6 @@ Or `cd license-worker && npx wrangler ...`
 
 ## Do not
 
-Put secrets in repo. `wrangler.toml` namespace id is environment-specific.
+Put secrets in repo. The `LICENSE_KEYS` namespace id in the repo-root `wrangler.toml` is environment-specific.
 
 PowerShell: use `npm run worker:license:add` — not inline JSON with `wrangler kv key put`.

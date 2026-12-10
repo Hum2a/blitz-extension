@@ -10,21 +10,17 @@ npx wrangler login
 
 If Cloudflare runs `npm ci` on push, **`package-lock.json` must be committed** whenever `package.json` changes (e.g. after adding `wrangler`). Locally run `npm install`, then commit and push the updated lockfile.
 
-**License worker only** (recommended for `license.blitzai.online`):
+The connected `blitz-license` Worker uses Cloudflare root directory `/` (this Git repository). Locally that is the clone root. The header above calls the same folder `blitz-extension/` because that is the directory name after clone. Dashboard commands do not pass `--config` or `--env`, so they read `wrangler.toml` in that root (`main` is `license-worker/src/index.js`, plus the production route and `LICENSE_KEYS` binding). `npm run deploy:license` uses that same file.
 
 | Setting | Value |
 |---------|--------|
-| Root directory | `blitz-extension` (or `blitz-extension/license-worker` for a smaller install) |
-| Build command | `npm ci && npm run deploy:license` |
-| Deploy command | *(leave empty — Wrangler deploys in the build step)* |
+| Root directory | `/` |
+| Pull requests (not `master`) | Build `npm run build`, then `npx wrangler versions upload` |
+| `master` | Build `npm run build`, then `npx wrangler deploy` |
 
-If root is `blitz-extension/license-worker`, use:
+`npm run build` is the extension popup build. It does not produce the license worker. Wrangler bundles `license-worker/src/index.js` in the deploy command. The dashboard still runs the extension build first, so a Vite failure fails this Worker check. `versions upload` uploads a Worker version and does not promote it onto `license.blitzai.online`.
 
-```bash
-npm ci && npx wrangler deploy --env production
-```
-
-**Admin / web** static sites use the same pattern with `deploy:admin` or `deploy:web` (build + upload assets). Do not point the license project at the whole extension unless you intend to run those commands.
+**Admin / web** static sites use `deploy:admin` or `deploy:web` (build + upload assets) with their own `--config` paths.
 
 ## Cloudflare (Workers + static assets)
 

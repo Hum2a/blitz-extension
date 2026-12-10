@@ -8,7 +8,7 @@ export default defineConfig({
   root: "marketing",
   base: "/",
   build: {
-    outDir: resolve(__dirname, "marketing-dist"),
+    outDir: resolve(import.meta.dirname, "marketing-dist"),
     emptyOutDir: true,
   },
   server: {

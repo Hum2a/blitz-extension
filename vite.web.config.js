@@ -12,12 +12,12 @@ export default defineConfig({
     strictPort: true,
   },
   build: {
-    outDir: resolve(__dirname, "web-dist"),
+    outDir: resolve(import.meta.dirname, "web-dist"),
     emptyOutDir: true,
   },
   resolve: {
     alias: {
-      "@": resolve(__dirname, "popup/src"),
+      "@": resolve(import.meta.dirname, "popup/src"),
     },
   },
 });
